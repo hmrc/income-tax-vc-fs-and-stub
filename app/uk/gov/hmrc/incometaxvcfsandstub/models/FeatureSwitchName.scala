@@ -51,12 +51,8 @@ object FeatureSwitchName {
       JsSuccess(SignUpFs)
     case JsString(DisplayBusinessStartDate.name) =>
       JsSuccess(DisplayBusinessStartDate)
-    case JsString(ObligationsFrontend.name) =>
-      JsSuccess(ObligationsFrontend)
     case JsString(PenaltiesAndAppeals.name) =>
       JsSuccess(PenaltiesAndAppeals)
-    case JsString(PenaltiesBackendEnabled.name) =>
-      JsSuccess(PenaltiesBackendEnabled)
     case JsString(SelfServeTimeToPayR17.name) =>
       JsSuccess(SelfServeTimeToPayR17)
     case JsString(TriggeredMigration.name) =>
@@ -75,18 +71,10 @@ object FeatureSwitchName {
       JsSuccess(IdempotencyKeyForCreateIncomeSource)
     case JsString(NoIncomeSourcesRedirect.name) =>
       JsSuccess(NoIncomeSourcesRedirect)
-    case JsString(FinancialsFrontend.name) =>
-      JsSuccess(FinancialsFrontend)
-    case JsString(RevenueAmendments.name) =>
-      JsSuccess(RevenueAmendments)
-    case JsString(NewHubContextRootEnabled.name) =>
-      JsSuccess(NewHubContextRootEnabled)
     case JsString(HideBusinessName.name) =>
       JsSuccess(HideBusinessName)
     case JsString(StoodOverCharges.name) =>
       JsSuccess(StoodOverCharges)
-    case JsString(InterstitialPage.name) =>
-      JsSuccess(InterstitialPage)
     case invalidName =>
       Logger("application").error(s"Invalid feature switch Json found: $invalidName")
       JsSuccess(InvalidFS)
@@ -120,7 +108,6 @@ object FeatureSwitchName {
       SignUpFs,
       DisplayBusinessStartDate,
       PenaltiesAndAppeals,
-      PenaltiesBackendEnabled,
       SubmitClaimToAdjustToNrs,
       SelfServeTimeToPayR17,
       TriggeredMigration,
@@ -131,7 +118,6 @@ object FeatureSwitchName {
       NoIncomeSourcesRedirect,
       HideBusinessName,
       StoodOverCharges,
-      InterstitialPage
     )
 
   def get(str: String): Option[FeatureSwitchName] = allFeatureSwitches find (_.name == str)
@@ -168,11 +154,6 @@ case object PaymentHistoryRefunds extends FeatureSwitchName {
   override def toString: String = "Payment History Refunds"
 }
 
-case object ObligationsFrontend extends FeatureSwitchName {
-  override val name: String = "obligations-frontend"
-  override def toString: String = "Obligations Frontend"
-}
-
 case object OptOutFs extends FeatureSwitchName {
   override val name = "opt-out"
   override val toString = "Opt Out"
@@ -196,11 +177,6 @@ case object DisplayBusinessStartDate extends FeatureSwitchName {
 case object PenaltiesAndAppeals extends FeatureSwitchName {
   override val name: String = "penalties-and-appeals"
   override val toString: String = "Penalties and Appeals"
-}
-
-case object PenaltiesBackendEnabled extends FeatureSwitchName {
-  override val name: String = "penalties-backend"
-  override val toString: String = "Penalties Backend"
 }
 
 case object SelfServeTimeToPayR17 extends FeatureSwitchName {
@@ -243,21 +219,6 @@ case object NoIncomeSourcesRedirect extends FeatureSwitchName {
   override val toString: String = "No Income Sources Redirect"
 }
 
-case object FinancialsFrontend extends FeatureSwitchName {
-  override val name: String = "financials-frontend"
-  override val toString: String = "Financials Frontend"
-}
-
-case object RevenueAmendments extends FeatureSwitchName {
-  override val name: String = "revenue-amendments"
-  override val toString: String = "Revenue Amendments"
-}
-
-case object NewHubContextRootEnabled extends FeatureSwitchName {
-  override val name: String = "new-hub-context-root"
-  override val toString: String = "New Hub Context-root Enabled"
-}
-
 case object HideBusinessName extends FeatureSwitchName {
   override val name: String = "hide-business-name"
   override val toString: String = "Hide business name when unknown"
@@ -268,7 +229,3 @@ case object StoodOverCharges extends FeatureSwitchName {
   override val toString: String = "Stood Over Charges"
 }
 
-case object InterstitialPage extends FeatureSwitchName {
-  override val name: String = "interstitial-page"
-  override val toString: String = "Interstitial Page"
-}
