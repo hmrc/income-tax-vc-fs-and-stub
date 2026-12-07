@@ -117,7 +117,7 @@ object FeatureSwitchName {
       IdempotencyKeyForCreateIncomeSource,
       NoIncomeSourcesRedirect,
       HideBusinessName,
-      StoodOverCharges,
+      StoodOverCharges
     )
 
   def get(str: String): Option[FeatureSwitchName] = allFeatureSwitches find (_.name == str)
@@ -228,4 +228,3 @@ case object StoodOverCharges extends FeatureSwitchName {
   override val name: String = "stood-over-charges"
   override val toString: String = "Stood Over Charges"
 }
-
