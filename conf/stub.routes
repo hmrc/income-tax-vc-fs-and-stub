@@ -19,6 +19,8 @@ GET         /income-tax-view-change/calculation-summary/:nino/$taxYearRange<[0-9
 ### IF #1885 - v9.1.0 ###
 GET         /income-tax/view/calculations/liability/:taxYearRange/:nino/:calculationId                                          uk.gov.hmrc.incometaxvcfsandstub.controllers.CalculationController.getCalculationDetailsTYS(nino:String, calculationId:String, taxYearRange: String)
 
+GET         /income-tax/v1/:taxYear/tax-liability-summary/:taxableEntityId/:calculationId                                       uk.gov.hmrc.incometaxvcfsandstub.controllers.CalculationController.getGetTaxLiabilitySummaryDataSA302(taxYear:String, taxableEntityId:String, calculationId: String)
+
 ### DES #1878 Opt Out Override Route ###
 GET         /income-tax-view-change/itsa-status/:nino/$taxYearRange<[0-9]{2}-[0-9]{2}>/overwrite/:itsaStatus                    uk.gov.hmrc.incometaxvcfsandstub.controllers.ItsaStatusController.overwriteItsaStatus(nino:String, taxYearRange: String, itsaStatus: String)
 

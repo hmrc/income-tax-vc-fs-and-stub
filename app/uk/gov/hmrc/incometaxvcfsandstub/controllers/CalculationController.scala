@@ -194,6 +194,37 @@ class CalculationController @Inject()(cc: MessagesControllerComponents,
       }
     }
 
+  def getGetTaxLiabilitySummaryDataSA302(taxYear:String, taxableEntityId:String, calculationId: String): Action[AnyContent] = {
+    Action.async{ _ =>
+      withDelay(700.milliseconds) {
+        Logger("application").info(s"Generating tac liability summary data for SA302 for nino: $taxableEntityId calculationId: $calculationId")
+        val id = s"/income-tax/v1/$taxYear/tax-liability-summary/$taxableEntityId/$calculationId"
+        dataRepository
+          .find(equal("_id", id), equal("method", GET))
+          .flatMap {
+            case stubData@Some(dataModel: DataModel) =>
+              dataModel.response match {
+                case Some(_: JsValue) =>
+                  Future(Status(stubData.head.status)(stubData.head.response.get))
+                case None =>
+                  Logger("application").info(
+                    s"[CalculationController][getGetTaxLiabilitySummaryDataSA302] " +
+                      s"Could not find endpoint in Dynamic Stub matching the URI: $id . Calling fallback default endpoint."
+                  )
+                  Future.successful(Status(NO_CONTENT))
+              }
+            case None =>
+              Logger("application").info(
+                s"[CalculationController][getGetTaxLiabilitySummaryDataSA302] " +
+                  s"Could not find endpoint in Dynamic Stub matching the URI: $id ."
+              )
+              Future.successful(BadRequest(s"Search operation failed: $id"))
+          }
+      }
+    }
+  }
+
+
   def getCalculationDetailsHip(nino: String, calculationId: String, taxYearRange: String): Action[AnyContent] = {
     Action.async { _ =>
       withDelay(700.milliseconds) {
